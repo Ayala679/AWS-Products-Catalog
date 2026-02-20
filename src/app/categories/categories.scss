@@ -1,0 +1,99 @@
+/* סידור הריבועים - 2 בשורה בלבד */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* כופה 2 עמודות בדיוק */
+    gap: 30px;
+    padding: 20px;
+    max-width: 800px; /* צמצמתי מעט כדי שהריבועים לא יהיו ענקיים מדי */
+    margin: 0 auto;
+}
+.main-title {
+    font-size: 3.5rem;
+    color: #4a148c;
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+/* עיצוב הריבוע המשודרג */
+.product-square {
+    background: linear-gradient(145deg, #ffffff, #f5f0ff);
+    aspect-ratio: 1 / 1;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(74, 20, 140, 0.08);
+    border: 1px solid rgba(74, 20, 140, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-square:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(74, 20, 140, 0.2);
+    border-color: #7b1fa2;
+}
+
+/* הוספת גרדיאנט עדין לאייקון */
+.icon-bg {
+    font-size: 3.5rem;
+    background: linear-gradient(to bottom, #7b1fa2, #4a148c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+}
+
+.p-id {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #2d0d54;
+    margin: 5px 0;
+}
+
+.view-label {
+    background: rgba(74, 20, 140, 0.08);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #4a148c;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+/* כפתורי קטגוריה בעיצוב מעוגל ונקי יותר */
+.luxury-button {
+    background: #ffffff;
+    color: #4a148c;
+    border: 2px solid #4a148c;
+    padding: 12px 24px;
+    border-radius: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.luxury-button:hover {
+    background: #4a148c;
+    color: white;
+    box-shadow: 0 8px 20px rgba(74, 20, 140, 0.3);
+}
+
+.categories-row {
+    display: flex;
+    flex-wrap: wrap; /* מאפשר גמישות אם יש הרבה קטגוריות */
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+/* הגדלת האייקון בריבועים */
+.icon-bg {
+    font-size: 4.5rem; /* מ-3.5 ל-4.5 */
+    margin-bottom: 20px;
+    filter: drop-shadow(0 10px 8px rgba(0,0,0,0.1));
+}

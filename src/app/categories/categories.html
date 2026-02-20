@@ -1,0 +1,34 @@
+<div class="category-wrapper">
+    <h1 class="main-title">Product Catalog</h1>
+    <div class="categories-row">
+        <div *ngFor="let cat of categories">
+            <button class="luxury-button" (click)="onCategoryClick(cat.id)">
+                {{ cat.id }}
+            </button>
+        </div>
+    </div>
+</div>
+<hr class="divider">
+<div class="products-section">
+    <div *ngIf="isLoading" class="loading-container">
+        <div class="spinner"></div>
+        <p>טוען מוצרים עבורך...</p>
+    </div>
+
+    <div *ngIf="!isLoading && products.length > 0">
+        <h3 class="list-title">רשימת מוצרים זמינים</h3>
+        <div class="products-grid">
+            <div class="product-square" *ngFor="let p of products" (click)="goToProduct(p)">
+                <div class="square-content">
+                    <div class="icon-bg">📦</div>
+                    <div class="p-id">{{ p.productID }}</div>
+                    <span class="view-label">צפה בפרטים</span>
+                </div>
+                <div class="shiny-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+        <p>בחר קטגוריה כדי להציג מוצרים</p>
+    </div>
+</div>

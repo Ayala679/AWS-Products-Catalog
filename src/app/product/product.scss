@@ -1,0 +1,103 @@
+/* מוודא שכל עמוד הפירוט תופס את כל הרוחב ומרכז את מה שבתוכו */
+.product-details-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* מרכוז אופקי */
+    justify-content: center;
+}
+
+/* העטיפה של הכרטיס - הכי חשוב כאן */
+.details-card-wrapper {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    width: 100%;       /* תופס את כל רוחב המסך */
+    margin: 40px auto; /* מרכז את הדיב עצמו */
+    clear: both;       /* מוודא שאין אלמנטים צפים שמפריעים */
+}
+
+/* הכרטיס עצמו */
+.details-card {
+    background: white;
+    width: 90%;        /* גמיש לניידים */
+    max-width: 500px;  /* רוחב מקסימלי למחשב */
+    margin: 0 auto;    /* ה-מרכוז הסופי למקרה שה-flex לא תפס */
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(74, 20, 140, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    animation: slideUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* עיצוב הראש - האייקון עכשיו ענק */
+.card-header {
+    background: linear-gradient(135deg, #4a148c, #9c27b0);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.icon-box {
+    font-size: 6rem; /* הגדלה נוספת */
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+}
+
+/* גוף הכרטיס */
+.card-body {
+    padding: 40px;
+    text-align: right; /* התאמה לעברית */
+}
+
+.detail-row {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.label {
+    display: block;
+    color: #9c27b0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.value {
+    color: #333;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.price-tag {
+    font-size: 2.5rem;
+    color: #4a148c;
+    font-weight: 900;
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* כפתור חזרה יוקרתי באמצע */
+.back-btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 10px; /* מרכוז הכפתור בתוך הכרטיס */
+    padding: 15px 50px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #4a148c, #7b1fa2);
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(74, 20, 140, 0.25);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(74, 20, 140, 0.4);
+}

@@ -1,0 +1,59 @@
+<div class="product-details-page">
+    <div *ngIf="isLoading" class="loading-card">
+        <div class="spinner"></div>
+        <p>שולף פרטי מוצר...</p>
+    </div>
+
+    <div class="luxury-card-large" *ngIf="!isLoading && product">
+    </div>
+</div>
+<!-- <div class="details-card-wrapper" *ngIf="product">
+    <div class="details-card">
+        <div class="card-header">
+            <div class="icon-box">📦</div>
+            <h2>פרטי מוצר: {{ product.productID }}</h2>
+        </div>
+        <div class="card-body">
+
+            <div class="detail-row">
+                <span class="label">קטגוריה:</span>
+                <span class="value">{{ product.categoryID }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">פרטי מוצר:</span>
+                <span class="value">{{ product.details }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">מחיר מוצר:</span>
+                <span class="value">{{ product.price }}</span>
+            </div>
+        </div>
+        <button class="back-btn" routerLink="/">חזור לקטגוריות</button>
+    </div>
+
+</div> -->
+<div class="details-card">
+    <div class="card-header">
+        <div class="icon-box">🎁</div>
+        <h2>פרטי מוצר: <strong>{{ product.productID }}</strong></h2>
+    </div>
+    
+    <div class="card-body">
+        <div class="detail-row">
+            <span class="label">קטגוריה:</span>
+            <span class="value">{{ product.categoryID }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">תיאור:</span>
+            <span class="value">{{ product.details }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">מחיר:</span>
+            <span class="value price-tag">₪{{ product.price }}</span>
+        </div>
+        
+        <button class="back-btn" routerLink="/">
+            <span>←</span> חזרה לקטלוג
+        </button>
+    </div>
+</div>
